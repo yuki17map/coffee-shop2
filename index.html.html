@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <title>Cafe Noir | ミルクたっぷりのカフェオレと深煎りコーヒー</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="札幌・北区の小さなコーヒー店。ミルクたっぷりのカフェオレと深煎りコーヒーが自慢です。">
+
+  <!-- ✅ フォントをまとめて読み込み：ロゴ= Cinzel / 見出し= Shippori Mincho / 本文= Zen Kaku Gothic New -->
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Shippori+Mincho:wght@400;700&family=Zen+Kaku+Gothic+New:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <!-- SNSでの見え方（公開時にOG画像URLを実URLへ差し替え） -->
+  <meta property="og:title" content="Cafe Noir" />
+  <meta property="og:description" content="ミルクたっぷりのカフェオレと深煎りコーヒー。" />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://example.com/og.jpg" />
+  <meta name="theme-color" content="#111" />
+
+  <style>
+    :root{
+      --bg:#0b0b0b;
+      --ink:#ffffff;
+      --muted:#bdbdbd;
+      --accent:#d9bfa1; /* コーヒー色アクセント */
+      --card:#161616;
+      --panel:#f7f7f7;
+      --ink-dark:#333;
+      --nav:#111;
+    }
+    *{ box-sizing:border-box; }
+    html{ scroll-behavior:smooth; }
+    body{
+      margin:0;
+      /* ✅ 本文は可読性の高いゴシック体に */
+      font-family: "Zen Kaku Gothic New", "Noto Sans JP", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      color:var(--ink);
+      background:var(--bg);
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.7; /* 読みやすく */
+      letter-spacing: .01em;
+    }
+    /* ✅ 見出しはレトロ感のある明朝体に */
+    h1, h2, h3 {
+      font-family: "Shippori Mincho", "Hiragino Mincho ProN", "Yu Mincho", serif;
+      letter-spacing: .02em;
+    }
+
+    a{ color:var(--accent); text-decoration:none; }
+    a:hover{ opacity:.85; }
+
+    /* コンテナ（左右の余白と最大幅） */
+    .container{ max-width:1100px; margin:0 auto; padding:0 24px; }
+
+    /* ========== ナビ ========== */
+    .nav{
+      position:sticky; top:0; z-index:50;
+      background:var(--nav); border-bottom:1px solid rgba(255,255,255,.06);
+    }
+    .nav .wrap{
+      height:56px;
+      display:flex; align-items:center; justify-content:space-between;
+    }
+    /* ✅ ロゴは欧文クラシックのCinzelでレトロ看板風 */
+    .logo {
+      font-family: "Cinzel", serif;
+      font-size: 32px;
+      color: #d9bfa1;
+      letter-spacing: 0.05em;
+      text-transform: none;
+      line-height: 1;
+    }
+    .links a{
+      color:#fff; margin-left:16px; font-size:14px;
+      font-weight:600;  /* ほんの少し力強く */
+      font-family: "Zen Kaku Gothic New", "Noto Sans JP", sans-serif;
+    }
+    .links a:hover{ opacity:.8; }
+
+    /* ========== ヒーロー ========== */
+    .hero{
+      position:relative;
+      height:70vh; min-height:520px;
+      display:flex; align-items:center; justify-content:center; text-align:center;
+      background-image:
+        linear-gradient( to bottom, rgba(0,0,0,.38), rgba(0,0,0,.38) ),
+        url('coffee.jpg');
+      background-size:cover, cover;
+      background-position:center bottom, center bottom; /* 下側を優先表示 */
+      background-color:#444;
+    }
+    .hero h1{
+      font-size:44px; margin:0 0 8px;
+    }
+    .hero p{
+      margin:0; color:var(--muted);
+      font-family: "Zen Kaku Gothic New", "Noto Sans JP", sans-serif; /* サブコピーは読みやすく */
+    }
+
+    /* ========== ストーリー（2カラム：40/60） ========== */
+    .story{ padding:64px 0; }
+    .story-grid{
+      display:grid; grid-template-columns: 0.4fr 0.6fr; gap:24px;
+      align-items: center;
+    }
+    .story .photo{
+      width:100%; height:420px; border-radius:14px; background:#aaa;
+      display:flex; align-items:center; justify-content:center; color:#222; font-weight:600;
+      overflow:hidden;
+    }
+    .story .photo img{ width:100%; height:100%; object-fit:cover; display:block; }
+    .story .text{
+      background:var(--card); border-radius:14px; padding:24px;
+      color:var(--muted);
+      font-family: "Zen Kaku Gothic New", "Noto Sans JP", sans-serif;
+    }
+    .story .text h2{ margin:0 0 8px; color:#fff; }
+
+    /* ========== メニュー（丸写真カード 3列） ========== */
+    .menu{ padding:64px 0; }
+    .menu h2{ text-align:center; margin:0 0 24px; }
+    .menu-grid{
+      display:grid; grid-template-columns: repeat(3, 1fr); gap:24px;
+    }
+    .card{
+      background:#fff; color:var(--ink-dark);
+      border-radius:16px; padding:16px;
+      text-align:center;
+      box-shadow: 0 10px 24px rgba(0,0,0,.10);
+      font-family: "Zen Kaku Gothic New", "Noto Sans JP", sans-serif;
+    }
+    .card img{
+      width:160px; height:160px; object-fit:cover; border-radius:50%;
+      display:block; margin:8px auto 12px;
+    }
+    .card h3{
+      margin:8px 0 6px;
+      font-family: "Shippori Mincho", "Yu Mincho", serif; /* 商品名は明朝で品よく */
+      letter-spacing:.02em;
+    }
+    .price{ color:#6b4e3d; font-weight:700; letter-spacing:.02em; }
+    .card p{ margin:6px 0 0; color:#666; }
+
+    /* ========== 店舗情報（地図＋情報 1.2/1 列） ========== */
+    .info{ padding:64px 0; }
+    .info h2{
+      margin:0 0 24px; text-align:center;
+    }
+    .info-grid{
+      display:grid; grid-template-columns: 1.2fr 1fr; gap:24px;
+    }
+    .panel{
+      background:var(--panel); color:var(--ink-dark);
+      border-radius:12px; padding:16px;
+      font-family: "Zen Kaku Gothic New", "Noto Sans JP", sans-serif;
+    }
+    .panel iframe{ width:100%; height:380px; border:0; border-radius:12px; }
+    .panel p{ margin:8px 0; }
+
+    /* ========== フッター ========== */
+    footer{
+      padding:20px; text-align:center; color:#7a7a7a; background:#050505;
+      font-family: "Zen Kaku Gothic New", "Noto Sans JP", sans-serif;
+    }
+
+    /* ========== レスポンシブ ========== */
+    @media (max-width: 1080px){
+      .hero{ min-height:460px; }
+    }
+    @media (max-width: 960px){
+      .menu-grid{ grid-template-columns: 1fr 1fr; }
+      .info-grid{ grid-template-columns: 1fr; }
+      .story-grid{ grid-template-columns: 1fr; }
+      .story .photo{ height:320px; }
+    }
+    @media (max-width: 520px){
+      .hero{ height:60vh; min-height:380px; }
+      .hero h1{ font-size:28px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========== ナビ ========== -->
+  <nav class="nav">
+    <div class="container wrap">
+      <a href="#top" class="logo">Cafe Noir</a>
+      <div class="links">
+        <a href="#menu">メニュー</a>
+        <a href="#info">店舗情報</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ========== ヒーロー ========== -->
+  <header id="top" class="hero" role="banner" aria-label="メインビジュアル">
+    <div class="container">
+      <h1>ミルクたっぷりのカフェオレと深煎りコーヒー</h1>
+      <p>札幌・北区の小さなコーヒー店</p>
+    </div>
+  </header>
+
+  <!-- ========== ストーリー ========== -->
+  <section class="story" aria-label="お店のストーリー">
+    <div class="container">
+      <div class="story-grid">
+        <div class="photo">
+          <img src="owner.jpg" alt="店主の写真">
+        </div>
+        <div class="text">
+          <h2>こだわり</h2>
+          <p>
+            深煎り豆の香りと、たっぷりのミルクでつくるカフェオレ。<br>
+            シンプルだけど飽きのこない一杯を、落ち着いた空間で。
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== メニュー ========== -->
+  <section id="menu" class="menu" aria-label="おすすめメニュー">
+    <div class="container">
+      <h2>おすすめメニュー</h2>
+      <div class="menu-grid">
+        <article class="card">
+          <img src="cafe-au-lait.jpg" alt="カフェオレ" loading="lazy" width="160" height="160">
+          <h3>カフェオレ</h3>
+          <p class="price">¥450</p>
+          <p>深煎り×スチームミルク</p>
+        </article>
+        <article class="card">
+          <img src="hot-coffee.jpg" alt="ホットコーヒー" loading="lazy" width="160" height="160">
+          <h3>コーヒー（ホット）</h3>
+          <p class="price">¥400</p>
+          <p>日替わりシングルオリジン</p>
+        </article>
+        <article class="card">
+          <img src="beans.jpg" alt="コーヒー豆" loading="lazy" width="160" height="160">
+          <h3>本日の豆</h3>
+          <p class="price">—</p>
+          <p>店頭でご案内します</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== 店舗情報 ========== -->
+  <section id="info" class="info" aria-label="店舗情報">
+    <div class="container">
+      <h2>店舗情報</h2>
+      <div class="info-grid">
+        <div class="panel">
+  <iframe 
+    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2917.5270766850414!2d141.35075531570902!3d43.06866077914598!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x5f0b299f16b8aee1%3A0x7f0c79f9d59f0f26!2z5biC5pyt5bGx5Y6f5aSn!5e0!3m2!1sja!2sjp!4v1693812345678" 
+    width="100%" 
+    height="380" 
+    style="border:0; border-radius:12px;" 
+    allowfullscreen="" 
+    loading="lazy" 
+    referrerpolicy="no-referrer-when-downgrade">
+  </iframe>
+</div>
+
+        <div class="panel">
+          <p>住所：札幌市北区〇〇 1-2-3</p>
+          <p>営業時間：10:00–19:00（定休日：水曜）</p>
+          <p>電話：011-123-4567</p>
+          <p><a href="https://goo.gl/maps/" target="_blank" rel="noopener">Googleマップで開く</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== フッター ========== -->
+  <footer>
+    © 2025 Cafe Noir
+  </footer>
+
+  <!-- ========== 構造化データ（検索向け・任意） ========== -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "CafeOrCoffeeShop",
+    "name": "Cafe Noir",
+    "address": {
+      "@type": "PostalAddress",
+      "addressRegion": "北海道",
+      "addressLocality": "札幌市北区",
+      "streetAddress": "〇〇 1-2-3",
+      "postalCode": "000-0000"
+    },
+    "telephone": "011-123-4567",
+    "openingHours": "Mo,Tu,Th,Fr,Sa,Su 10:00-19:00",
+    "servesCuisine": "Coffee",
+    "image": "https://example.com/hero.jpg",
+    "url": "https://example.github.io/cafe-noir/"
+  }
+  </script>
+</body>
+</html>
